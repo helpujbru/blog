@@ -37,7 +37,8 @@ class TagController extends Controller
      */
     public function show(string $tag)
     {
-        //
+        $tag = Tag::find($tag);
+        return view('tags.show', compact('tag'));
     }
 
     /**

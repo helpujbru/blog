@@ -37,7 +37,8 @@ class UserController extends Controller
      */
     public function show(string $user)
     {
-        //
+        $user = User::find($user);
+        return view('users.show', compact('user'));
     }
 
     /**

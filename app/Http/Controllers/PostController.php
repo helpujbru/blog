@@ -37,7 +37,8 @@ class PostController extends Controller
      */
     public function show(string $post)
     {
-        //
+        $post = Post::find($post);
+        return view('posts.show', compact('post'));
     }
 
     /**

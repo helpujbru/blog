@@ -37,7 +37,8 @@ class CategoryController extends Controller
      */
     public function show(string $category)
     {
-        //
+        $category = Category::find($category);
+        return view('categories.show', compact('category'));
     }
 
     /**

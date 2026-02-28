@@ -37,7 +37,8 @@ class CommentController extends Controller
      */
     public function show(string $comment)
     {
-        //
+        $comment = Comment::find($comment);
+        return view('comments.show', compact('comment'));
     }
 
     /**
