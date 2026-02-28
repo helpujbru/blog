@@ -1,5 +1,6 @@
 <x-layout>
-    <a href="{{ route('posts.edit', $post->id) }}"></a>
+    <a href="{{ route('posts.edit', $post->id) }}">Editar post</a>
+    <a href="{{ route('posts.delete', $post->id) }}">Eliminar post</a>
     <h1>{{ $post->title }}</h1>
     <p>Categoría: {{ $post->category->name }}</p>
     <p>Extract: {{ $post->extract }}</p>

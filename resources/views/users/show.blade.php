@@ -1,5 +1,6 @@
 <x-layout>
-    <a href="{{ route('users.edit', $user->id) }}"></a>
+    <a href="{{ route('users.edit', $user->id) }}">Editar usuario</a>
+    <a href="{{ route('users.delete', $user->id) }}">Eliminar usuario</a>
     <h1>{{ $user->name }}</h1>
     <p>Email: {{ $user->email }}</p>
     <ul>
