@@ -24,5 +24,9 @@ class DatabaseSeeder extends Seeder
         Post::factory(100)->create();
         Comment::factory(100)->create();
         Tag::factory(20)->create();
+        $tags = Tag::all();
+        Post::all()->each(function ($post) use ($tags) {
+            $post->tags()->attach($tags->random(rand(1, 5))->pluck('id')->toArray());
+        });
     }
 }
