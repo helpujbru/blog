@@ -62,6 +62,7 @@ class TagController extends Controller
      */
     public function destroy(string $tag)
     {
-        //
+        $tag = Tag::find($tag)->delete();
+        return redirect()->route('tags.index')->with('success', 'Tag eliminado correctamente');
     }
 }

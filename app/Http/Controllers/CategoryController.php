@@ -62,6 +62,7 @@ class CategoryController extends Controller
      */
     public function destroy(string $category)
     {
-        //
+        $category = Category::find($category)->delete();
+        return redirect()->route('categories.index')->with('success', 'Categoría eliminada correctamente');
     }
 }

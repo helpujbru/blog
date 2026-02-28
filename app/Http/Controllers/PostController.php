@@ -62,6 +62,7 @@ class PostController extends Controller
      */
     public function destroy(string $post)
     {
-        //
+        $post = Post::find($post)->delete();
+        return redirect()->route('posts.index')->with('success', 'Post eliminado correctamente');
     }
 }

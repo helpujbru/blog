@@ -62,6 +62,7 @@ class CommentController extends Controller
      */
     public function destroy(string $comment)
     {
-        //
+        $comment = Comment::find($comment)->delete();
+        return redirect()->route('comments.index')->with('success', 'Comentario eliminado correctamente');
     }
 }
