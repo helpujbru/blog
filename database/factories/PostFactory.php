@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +19,15 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'category_id' => Category::inRandomOrder()->first()->id,
+            'user_id' => User::inRandomOrder()->first()->id,
+            'title' => fake()->word(),
+            'slug' => fake()->word(),
+            'extract' => fake()->sentence(),
+            'body' => fake()->text(),
+            'image_path' => fake()->imageUrl(),
+            'is_published' => fake()->numberBetween(0, 1),
+            'published_at' => fake()->date()
         ];
     }
 }
