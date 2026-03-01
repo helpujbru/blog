@@ -5,7 +5,7 @@
     <ul>
         @foreach ($categories as $category)
             <li>
-                <a href="{{ route('categories.show', $category->id) }}">
+                <a href="{{ route('categories.show', $category) }}">
                     {{ $category->name }}
                 </a>
             </li>

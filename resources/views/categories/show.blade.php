@@ -1,6 +1,6 @@
 <x-layout>
-    <a href="{{ route('categories.edit', $category->id) }}">Editar categoría</a><br>
-    <form action="{{ route('categories.destroy', $category->id) }}" method="POST" style="display:inline;">
+    <a href="{{ route('categories.edit', $category) }}">Editar categoría</a><br>
+    <form action="{{ route('categories.destroy', $category) }}" method="POST" style="display:inline;">
         @csrf
         @method('DELETE')
         <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar esta categoría?')">

@@ -1,6 +1,6 @@
 <x-layout>
-    <a href="{{ route('tags.edit', $tag->id) }}">Editar tag</a><br>
-    <form action="{{ route('tags.destroy', $tag->id) }}" method="POST" style="display:inline;">
+    <a href="{{ route('tags.edit', $tag) }}">Editar tag</a><br>
+    <form action="{{ route('tags.destroy', $tag) }}" method="POST" style="display:inline;">
         @csrf
         @method('DELETE')
         <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este tag?')">

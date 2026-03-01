@@ -5,7 +5,7 @@
     <ul>
         @foreach ($tags as $tag)
             <li>
-                <a href="{{ route('tags.show', $tag->id) }}">
+                <a href="{{ route('tags.show', $tag) }}">
                     {{ $tag->name }}
                 </a>
             </li>
