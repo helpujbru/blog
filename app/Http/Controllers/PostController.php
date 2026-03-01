@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,8 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::all();
+        return view('posts.create', compact('categories'));
     }
 
     /**
@@ -29,7 +31,13 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'title' => 'required',
+            'body' => 'required',
+            'category_id' => 'required'
+        ]);
+        Post::create($request->all());
+        return $request->all();
     }
 
     /**
@@ -46,7 +54,9 @@ class PostController extends Controller
      */
     public function edit(string $post)
     {
-        //
+        $post = Post::find($post);
+        $categories = Category::all();
+        return view('posts.edit', compact('post','categories'));
     }
 
     /**
@@ -54,7 +64,14 @@ class PostController extends Controller
      */
     public function update(Request $request, string $post)
     {
-        //
+        $request->validate([
+            'title' => 'required',
+            'body' => 'required',
+            'category_id' => 'required'
+        ]);
+        $post = Post::find($post);
+        $post->update($request->all());
+        return redirect()->route('posts.index');
     }
 
     /**

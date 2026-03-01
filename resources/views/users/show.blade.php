@@ -1,6 +1,12 @@
 <x-layout>
-    <a href="{{ route('users.edit', $user->id) }}">Editar usuario</a>
-    <a href="{{ route('users.delete', $user->id) }}">Eliminar usuario</a>
+    <a href="{{ route('users.edit', $user->id) }}">Editar usuario</a><br>
+    <form action="{{ route('users.destroy', $user->id) }}" method="POST" style="display:inline;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este usuario?')">
+            Eliminar usuario
+        </button>
+    </form>
     <h1>{{ $user->name }}</h1>
     <p>Email: {{ $user->email }}</p>
     <ul>

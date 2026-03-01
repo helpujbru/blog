@@ -1,6 +1,12 @@
 <x-layout>
-    <a href="{{ route('posts.edit', $post->id) }}">Editar post</a>
-    <a href="{{ route('posts.delete', $post->id) }}">Eliminar post</a>
+    <a href="{{ route('posts.edit', $post->id) }}">Editar post</a><br>
+    <form action="{{ route('posts.destroy', $post->id) }}" method="POST" style="display:inline;">
+        @csrf
+        @method('DELETE')
+        <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar este post?')">
+            Eliminar post
+        </button>
+    </form>
     <h1>{{ $post->title }}</h1>
     <p>Categoría: {{ $post->category->name }}</p>
     <p>Extract: {{ $post->extract }}</p>
