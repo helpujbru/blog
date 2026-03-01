@@ -20,6 +20,15 @@
             </span><br>
         @enderror
 
+        <label for="slug">Slug</label>
+        <input type="text" name="slug" id="slug" value="{{ old('slug') }}">
+        <br>
+        @error('slug')
+            <span style="color: red">
+                {{ $message }}
+            </span><br>
+        @enderror
+
         <label for="category_id">Categoría</label>
         <select name="category_id" id="category_id">
             <option value="" selected disabled></option>

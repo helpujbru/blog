@@ -19,6 +19,11 @@ class Post extends Model
         'updated_at'
     ];
 
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
     public function category() {
         return $this->belongsTo(Category::class);
     }

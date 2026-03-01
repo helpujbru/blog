@@ -22,7 +22,7 @@ class PostFactory extends Factory
             'category_id' => Category::inRandomOrder()->first()->id,
             'user_id' => User::inRandomOrder()->first()->id,
             'title' => fake()->word(),
-            'slug' => fake()->word(),
+            'slug' => fake()->unique()->slug(),
             'extract' => fake()->sentence(),
             'body' => fake()->text(),
             'image_path' => fake()->imageUrl(),
